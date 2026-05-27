@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="QuizApp.Api/QuizApp.Api.csproj" />
+  <Project Path="QuizApp.Application/QuizApp.Application.csproj" />
+  <Project Path="QuizApp.Data/QuizApp.Data.csproj" />
+  <Project Path="QuizApp.Domain/QuizApp.Domain.csproj" />
+</Solution>
