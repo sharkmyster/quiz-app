@@ -86,3 +86,17 @@ dotnet add QuizApp.Data/QuizApp.Data.csproj package Microsoft.EntityFrameworkCor
 # It doesn't need to live in the Data project, just the project where it gets launched
 dotnet add QuizApp.Api/QuizApp.Api.csproj package Microsoft.EntityFrameworkCore.Design
 ```
+
+## The following commands are used to make migrations
+
+```bash
+dotnet ef migrations add InitialCreate \
+  --startup-project ./QuizApp.Api \
+  --project ./QuizApp.Data \
+  --context QuizDbContext
+
+dotnet ef database update \
+  --startup-project ./QuizApp.Api \
+  --project ./QuizApp.Data \
+  --context QuizDbContext
+```
