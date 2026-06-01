@@ -3,4 +3,5 @@
   <Project Path="QuizApp.Application/QuizApp.Application.csproj" />
   <Project Path="QuizApp.Data/QuizApp.Data.csproj" />
   <Project Path="QuizApp.Domain/QuizApp.Domain.csproj" />
+  <Project Path="QuizApp.Sandbox/QuizApp.Sandbox.csproj" />
 </Solution>

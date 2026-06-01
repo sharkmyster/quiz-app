@@ -11,7 +11,7 @@ using QuizApp.Data;
 namespace QuizApp.Data.Migrations
 {
     [DbContext(typeof(QuizDbContext))]
-    [Migration("20260527212025_InitialCreate")]
+    [Migration("20260601154152_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -33,6 +33,9 @@ namespace QuizApp.Data.Migrations
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsCorrect")
+                        .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("ModifiedDate")
                         .HasColumnType("TEXT");
@@ -57,7 +60,7 @@ namespace QuizApp.Data.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int?>("CorrectAnswerId")
+                    b.Property<int>("Category")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("CreatedDate")
@@ -68,8 +71,6 @@ namespace QuizApp.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CorrectAnswerId");
-
                     b.ToTable("Questions");
                 });
 
@@ -77,6 +78,9 @@ namespace QuizApp.Data.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AuthorId")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("CreatedDate")
@@ -91,6 +95,9 @@ namespace QuizApp.Data.Migrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Title")
+                        .IsUnique();
 
                     b.ToTable("Quizzes");
                 });
@@ -153,20 +160,10 @@ namespace QuizApp.Data.Migrations
                     b.Navigation("Question");
                 });
 
-            modelBuilder.Entity("QuizApp.Domain.Question", b =>
-                {
-                    b.HasOne("QuizApp.Domain.Answer", "CorrectAnswer")
-                        .WithMany()
-                        .HasForeignKey("CorrectAnswerId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.Navigation("CorrectAnswer");
-                });
-
             modelBuilder.Entity("QuizApp.Domain.QuizQuestion", b =>
                 {
                     b.HasOne("QuizApp.Domain.Question", "Question")
-                        .WithMany()
+                        .WithMany("QuizQuestions")
                         .HasForeignKey("QuestionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -185,6 +182,8 @@ namespace QuizApp.Data.Migrations
             modelBuilder.Entity("QuizApp.Domain.Question", b =>
                 {
                     b.Navigation("Answers");
+
+                    b.Navigation("QuizQuestions");
                 });
 
             modelBuilder.Entity("QuizApp.Domain.Quiz", b =>

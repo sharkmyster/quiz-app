@@ -100,3 +100,126 @@ dotnet ef database update \
   --project ./QuizApp.Data \
   --context QuizDbContext
 ```
+
+## Relationships
+
+### One-to-Many
+
+EF Core can recognise One-To-Many relationsips using naming conventions and navigation properties.
+
+In this project, a Question entity may have many Answers. Many Answers may only belong to one Question.
+
+In this relationship the foreign key lives in the Answers table.
+
+Here are the entity definitions before creating the relationsip:
+
+```csharp
+public class Question : BaseDomainModel
+{
+    public required string Body { get; set; }
+}
+
+public class Answer : BaseDomainModel
+{
+    public required string Body { get; set; }
+    public required bool IsCorrect { get; set; }
+    public int QuestionId { get; set; }
+}
+```
+
+The Answer entity has the QuestionId column. While this creates the
+relationship in the database, all this provides is `answers.QuestionId`.
+EF Core is an ORM which can provide a lot more useful facilities through the
+use of navigation properties.
+
+```csharp
+public class Question : BaseDomainModel
+{
+    public required string Body { get; set; }
+    public ICollection<Answer>? Answers { get; set; }
+}
+
+public class Answer : BaseDomainModel
+{
+    public required string Body { get; set; }
+    public required bool IsCorrect { get; set; }
+    public int QuestionId { get; set; }
+    public Question? Question { get; set; }
+}
+```
+
+The Question entity now has an `ICollection<T> Answers` navigation property.
+The Answer entity now has a `Question` navigation property.
+
+Navigation property definition:
+A property on an entity type whose value references another entity (reference navigation) or a collection of entities (collection navigation), allowing traversal of a relationship within the object model.
+
+EF Core can infer the relationsip when the appropriate naming convention is used.
+
+`public Question question {get; set;}`
+
+EF Core will look for foreign key properties matching these patterns:
+
+`<QuestionNavigationName>Id`
+or
+`<PrincipalEntityTypeName>Id`
+
+So if the navigation property is named `Question` it will look for `QuestionId`
+
+or
+
+if the the navigation property has a different name then the entity type name can be used
+
+```csharp
+public Question ParentQuestion { get; set; } // Question is the type name -> QuestionId
+public int QuestionId { get; set; }
+```
+
+Here's an example of an incorrectly named forign key to navigation property
+
+```csharp
+public Question Question { get; set; } // Navigation property
+public int ParentQuestionId { get; set; } // FK property, but does not meet EF core conventions for the Question navigation
+```
+
+## CRUD OPERATIONS
+
+### Find by Primary Key
+
+```c#
+var user = await context.Users.FindAsync(1);
+```
+
+### Get the First Matching Record
+
+```c#
+var user = await context.Users
+    .FirstOrDefaultAsync(u => u.Email == "test@example.com");
+```
+
+### Expect Exactly One Record
+
+```c#
+var user = await context.Users
+    .SingleOrDefaultAsync(u => u.Email == "test@example.com");
+```
+
+### Get Multiple records
+
+Use `Where()` combined with execution method `ToListAsync`
+
+```c#
+var activeUsers = await context.Users
+    .Where(u => u.IsActive)
+    .ToListAsync();
+```
+
+### Include Related Data
+
+Load navigation properties with `Include()`.
+
+```c#
+var question = await context.Questions
+    .Include(q => q.Answers)
+    .FirstOrDefaultAsync(o => o.Id == 1);
+```

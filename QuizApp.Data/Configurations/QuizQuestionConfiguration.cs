@@ -14,7 +14,7 @@ internal class QuizQuestionConfiguration : IEntityTypeConfiguration<QuizQuestion
             .OnDelete(DeleteBehavior.Cascade);
 
         builder.HasOne(qq => qq.Question)
-            .WithMany()
+            .WithMany(q => q.QuizQuestions)
             .HasForeignKey(qq => qq.QuestionId)
             .OnDelete(DeleteBehavior.Restrict); // don't delete questions if quiz is deleted
     }

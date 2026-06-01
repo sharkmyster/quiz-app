@@ -9,5 +9,12 @@ internal class QuizConfiguration : IEntityTypeConfiguration<Quiz>
         builder.Property(a => a.Title)
             .IsRequired()
             .HasMaxLength(200);
+
+        builder.HasIndex(q => q.Title)
+            .IsUnique();
+
+        builder.HasOne(q => q.Author)
+            .WithMany(u => u.AuthoredQuizzes)
+            .HasForeignKey(q => q.AuthorId);
     }
 }
