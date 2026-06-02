@@ -16,7 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\QuizApp.Application\QuizApp.Application.csproj" />
-    <ProjectReference Include="..\QuizApp.Application\QuizApp.Data.csproj" />
+    <ProjectReference Include="..\QuizApp.Data\QuizApp.Data.csproj" />
   </ItemGroup>
 
 </Project>
