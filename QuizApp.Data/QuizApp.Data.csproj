@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\QuizApp.Domain\QuizApp.Domain.csproj" />
+    <ProjectReference Include="..\QuizApp.Domain\QuizApp.Application.csproj" />
   </ItemGroup>
 
   <ItemGroup>
