@@ -223,3 +223,42 @@ var question = await context.Questions
     .Include(q => q.Answers)
     .FirstOrDefaultAsync(o => o.Id == 1);
 ```
+
+# The Typical HTTP Pipeline
+
+```csharp
+var app = builder.Build();
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/error");
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+app.UseCors();              // if used
+app.UseAuthentication();    // if used
+app.UseAuthorization();     // if used
+
+app.MapControllers();
+app.Run();
+```
+
+## DTOs
+
+Request DTO - what the client sends to the api
+Response DTO - what the api sends to the client
+
+QuizApp.Api/
+├── DTOs/
+│ ├── Requests/
+│ │ └── CreateQuizRequest.cs ← what the client sends
+│ └── Responses/
+│ └── QuizResponse.cs ← what you send back
+├── Controllers/
+│ └── QuizzesController.cs ← handles HTTP
+├── Middleware/
+│ └── ExceptionMiddleware.cs ← catches unhandled errors
+└── Program.cs

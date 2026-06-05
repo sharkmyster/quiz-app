@@ -11,7 +11,7 @@ using QuizApp.Data;
 namespace QuizApp.Data.Migrations
 {
     [DbContext(typeof(QuizDbContext))]
-    [Migration("20260601154152_InitialCreate")]
+    [Migration("20260604131913_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -80,10 +80,10 @@ namespace QuizApp.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("AuthorId")
-                        .HasColumnType("INTEGER");
-
                     b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("ModifiedDate")
@@ -94,10 +94,15 @@ namespace QuizApp.Data.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("UserId")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Title")
                         .IsUnique();
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Quizzes");
                 });
@@ -160,6 +165,13 @@ namespace QuizApp.Data.Migrations
                     b.Navigation("Question");
                 });
 
+            modelBuilder.Entity("QuizApp.Domain.Quiz", b =>
+                {
+                    b.HasOne("QuizApp.Domain.User", null)
+                        .WithMany("AuthoredQuizzes")
+                        .HasForeignKey("UserId");
+                });
+
             modelBuilder.Entity("QuizApp.Domain.QuizQuestion", b =>
                 {
                     b.HasOne("QuizApp.Domain.Question", "Question")
@@ -189,6 +201,11 @@ namespace QuizApp.Data.Migrations
             modelBuilder.Entity("QuizApp.Domain.Quiz", b =>
                 {
                     b.Navigation("QuizQuestions");
+                });
+
+            modelBuilder.Entity("QuizApp.Domain.User", b =>
+                {
+                    b.Navigation("AuthoredQuizzes");
                 });
 #pragma warning restore 612, 618
         }

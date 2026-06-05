@@ -12,9 +12,5 @@ internal class QuizConfiguration : IEntityTypeConfiguration<Quiz>
 
         builder.HasIndex(q => q.Title)
             .IsUnique();
-
-        builder.HasOne(q => q.Author)
-            .WithMany(u => u.AuthoredQuizzes)
-            .HasForeignKey(q => q.AuthorId);
     }
 }
