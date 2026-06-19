@@ -98,7 +98,7 @@ async Task SeedQuiz(string title, int authorId)
     var exists = await db.Quizzes.AnyAsync(q => q.Title == title);
     if (exists) return;
 
-    var quiz = new Quiz { Title = title, AuthorId = authorId };
+    var quiz = new Quiz { Title = title };
 
     for (int i = 0; i < 8; i++)
     {

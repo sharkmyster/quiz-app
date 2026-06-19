@@ -1,3 +1,4 @@
+namespace QuizApp.Domain;
 
 public enum Role
 {
